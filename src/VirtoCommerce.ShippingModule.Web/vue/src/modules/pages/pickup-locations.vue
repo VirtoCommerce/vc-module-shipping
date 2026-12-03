@@ -39,11 +39,9 @@
         always-visible
       >
         <template #body="{ data: p }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="p.isActive ? 'success' : 'info'">
-              {{ $t(p.isActive ? "SHIPPING.ACTIVE" : "SHIPPING.INACTIVE") }}
-            </VcStatus>
-          </div>
+          <VcStatus :variant="p.isActive ? 'success' : 'info'">
+            {{ $t(p.isActive ? "SHIPPING.ACTIVE" : "SHIPPING.INACTIVE") }}
+          </VcStatus>
         </template>
       </VcColumn>
     </VcDataTable>

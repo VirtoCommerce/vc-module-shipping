@@ -315,9 +315,8 @@ const bladeToolbar = ref<IBladeToolbar[]>([
     async clickHandler() {
       if (await showConfirmation(t("SHIPPING.ALERTS.DELETE_SELECTED", { count: 1 }))) {
         await api.delete(`${url}/${encodeURIComponent(storeId.value)}/${item.value.id}`);
-        form.setBaseline();
         await callParent("reload");
-        await closeSelf();
+        await closeSelf({ force: true });
       }
     },
   },
