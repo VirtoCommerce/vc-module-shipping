@@ -166,8 +166,9 @@
         <VcCard :header="$t('SHIPPING.PICKUP.WORKING_HOURS')">
           <div class="shipping-card">
             <VcEditor
-              v-model="workingHours"
+              v-model="item.workingHours"
               assets-folder="cms-content/image/assets"
+              content-type="html"
             />
           </div>
         </VcCard>
@@ -211,14 +212,6 @@ const isNew = computed(() => !param.value);
 const storeId = computed(() => options.value?.storeId ?? "");
 const item = ref<PickupLocation>({ id: "", storeId: storeId.value, isActive: false, address: {} });
 const address = computed(() => item.value.address as PickupAddress);
-// working hours are HTML (as the AngularJS HTML editor saved them): an empty paragraph makes the editor keep HTML
-// instead of switching to Markdown, and is not an edit
-const workingHours = computed({
-  get: () => item.value.workingHours || "<p></p>",
-  set: (v: string) => {
-    if (v !== (item.value.workingHours ?? "") && !(v === "<p></p>" && !item.value.workingHours)) item.value.workingHours = v;
-  },
-});
 const geoInvalid = computed(() => !!item.value.geoLocation && !/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(item.value.geoLocation));
 const countries = ref<{ id: string; name: string }[]>([]);
 const regions = ref<{ id: string; name: string }[]>([]);
