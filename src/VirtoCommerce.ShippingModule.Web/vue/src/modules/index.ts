@@ -7,7 +7,7 @@ import StoreShippingMethodsWidget from "./widgets/StoreShippingMethodsWidget.vue
 // The AngularJS module's shipping methods widget on the store blade ("storeDetail")
 registerExternalWidget({
   id: "ShippingStoreMethods",
-  title: "Shipping methods",
+  title: "SHIPPING.TITLE",
   component: markRaw(StoreShippingMethodsWidget),
   targetBlades: ["StoreDetails"],
   // not on a store that isn't saved yet
